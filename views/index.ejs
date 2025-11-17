@@ -1,0 +1,25 @@
+<%- include("partials/header.ejs") %>
+<h1>All Posts</h1>
+
+<% post.forEach((post, index) => { %>
+  <div class="post">
+    
+    <h2>
+      <a href="/post/<%= index %>"><%= post.title %></a>
+    </h2>
+
+    <p><%= post.content.substring(0, 100) %>...</p>
+
+    <a class="btn" href="/post/<%= index %>/edit">Edit</a>
+
+    <form action="/post/<%= index %>?_method=DELETE" method="POST" style="display:inline;">
+      <button type="submit">Delete</button>
+    </form>
+
+  </div>
+<% }) %>
+
+
+
+
+<%- include("partials/footer.ejs") %>
